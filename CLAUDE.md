@@ -23,6 +23,12 @@ Touch kiosk for recording the Global Rating of Change (GROC) scale at discharge 
 
 `google.script.run` does not exist outside GAS. Live Server is useful for iterating the UI, but to test data submission you need to `clasp push` and open the webapp URL.
 
+## Public demo
+
+GitHub Pages serves `index.html` from `main` at https://edugamboa.com/kiosco-groc/. When `google` is undefined (Pages,
+Live Server) the inline script installs a fake `google.script.run` that reports success after 700 ms without sending
+anything, and shows a "Demo · no se guarda ningún dato" pill. On GAS `google` always exists, so production is unchanged.
+
 ## Deploy flow
 
 Two environments managed with `make`. The `.clasp.json` file is generated automatically and is not versioned.

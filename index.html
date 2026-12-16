@@ -304,6 +304,30 @@
   </div>
 
   <script>
+    // ── Modo demo ───────────────────────────────────────────────
+    // Fuera de Google Apps Script (GitHub Pages, Live Server) no existe google.script.run:
+    // se simula un guardado correcto, sin enviar nada, y se muestra el aviso «Demo».
+    // En GAS `google` siempre existe, así que en producción esto no hace nada.
+    if (typeof google === 'undefined') {
+      window.google = { script: { run: (function crear(ok) {
+        const r = {
+          withSuccessHandler: (f) => { ok = f; return r; },
+          withFailureHandler: () => r,
+          guardarRespuesta: () => setTimeout(() => ok && ok({ success: true }), 700)
+        };
+        return r;
+      })() } };
+      document.addEventListener('DOMContentLoaded', () => {
+        const aviso = document.createElement('div');
+        aviso.textContent = 'Demo · no se guarda ningún dato';
+        aviso.setAttribute('role', 'note');
+        aviso.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:40;' +
+          'background:#1e293b;color:#fff;font:600 12px/1 system-ui,sans-serif;padding:8px 14px;border-radius:999px;' +
+          'box-shadow:0 4px 12px rgba(0,0,0,.15);pointer-events:none';
+        document.body.appendChild(aviso);
+      });
+    }
+
     // ── Etiquetas GROC ──────────────────────────────────────────
     const etiquetas = {
       "3":  "Mucho mejor (+3)",
