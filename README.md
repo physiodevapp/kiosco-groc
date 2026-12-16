@@ -2,6 +2,8 @@
 
 Touch kiosk for recording the Global Rating of Change (GROC) scale at patient discharge from rehabilitation. Data is saved directly to Google Sheets.
 
+**Demo**: https://edugamboa.com/kiosco-groc/ — outside Google Apps Script the page fakes a successful save and sends nothing.
+
 ## Tech stack
 
 - **Google Apps Script** — backend and webapp hosting
